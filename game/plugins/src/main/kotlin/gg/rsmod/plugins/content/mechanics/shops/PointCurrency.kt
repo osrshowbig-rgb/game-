@@ -7,6 +7,7 @@ import gg.rsmod.game.model.item.Item
 import gg.rsmod.game.model.shop.Shop
 import gg.rsmod.game.model.shop.ShopCurrency
 import gg.rsmod.game.model.shop.ShopItem
+import gg.rsmod.game.fs.def.ItemDef
 import gg.rsmod.plugins.api.ext.filterableMessage
 import gg.rsmod.plugins.api.ext.format
 import gg.rsmod.plugins.api.ext.message
@@ -45,7 +46,11 @@ open class PointCurrency(
         world: World,
         item: Int,
     ): Int {
-        TODO("Not yet implemented")
+        val cost = world.definitions.get(ItemDef::class.java, item).cost
+        if (cost <= 0) {
+            return 1
+        }
+        return cost
     }
 
     override fun getBuyPrice(
